@@ -105,7 +105,7 @@ Reading data from the stream:
         m_notifications = notifications;
         endInsertRows();
     }
-```cpp
+```
 
 Appending data to the stream:
 
