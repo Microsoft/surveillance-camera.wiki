@@ -8,9 +8,6 @@ See the vide: http://www.youtube.com/watch?v=Qqh9FYP5r60
 
 ## Example applications ##
 
-![WP app](https://raw.github.com/nokia-developer/surveillance-camera/master/doc/screenshots/camera.png)&nbsp;
-![Qt app](https://raw.github.com/nokia-developer/surveillance-camera/master/doc/screenshots/qtMain.png)
-
 ### Windows Phone app ###
 
 ![WP screenshot 1](https://raw.github.com/nokia-developer/surveillance-camera/master/doc/screenshots/oviaccount.png)&nbsp;
