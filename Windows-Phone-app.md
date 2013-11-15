@@ -1,17 +1,19 @@
-== Silverlight UI ==
-The actual camera application is implemented with Silverlight for Windows Phone and it communicates with the [http://projects.developer.nokia.com/notificationsapi/wiki/serviceapi Notifications Service API]. The client application that receives the notifications runs on Qt for Symbian. The project has three xaml pages: main page, info page, and alarm history page. The project has some UI !UserControls:
+## Silverlight UI ##
 
- * !CameraViewfinder for showing the camera viewfinder and searching for differences in camera frames.
- * !InformationNote for showing animated notes to the user.
- * !OviAccountId popup for asking the user for the Nokia account ID.
- * !ScreenSaver, a custom screensaver shown after one minute of idle time. The camera still runs in the background.
+The actual camera application is implemented with Silverlight for Windows Phone and it communicates with the [Notifications Service API](http://projects.developer.nokia.com/notificationsapi/wiki/serviceapi). The client application that receives the notifications runs on Qt for Symbian. The project has three xaml pages: main page, info page, and alarm history page. The project has some UI `UserControls`:
 
-== Notifications Service API ==
+* `CameraViewfinder` for showing the camera viewfinder and searching for differences in camera frames.
+* `InformationNote` for showing animated notes to the user.
+* `OviAccountId` popup for asking the user for the Nokia account ID.
+* `ScreenSaver`, a custom screensaver shown after one minute of idle time. The camera still runs in the background.
 
-Communication with the [http://projects.developer.nokia.com/notificationsapi/wiki/serviceapi Notifications Service API] is implemented in !NotifServerApi.cs. The service requires that the client that registers to the Notifications REST API is an HTTPS-capable HTTP client supporting digest authentication. For more information about digest authentication, see [http://tools.ietf.org/html/rfc2617 rfc2617].
+## Notifications Service API ##
 
-The service for this example is created as explained in the [http://projects.forum.nokia.com/notificationsapi/wiki/registerservice Notifications API wiki pages]. After creating the service you will get the following data:
-{{{
+Communication with the [Notifications Service API](http://projects.developer.nokia.com/notificationsapi/wiki/serviceapi) is implemented in `NotifServerApi.cs`. The service requires that the client that registers to the Notifications REST API is an HTTPS-capable HTTP client supporting digest authentication. For more information about digest authentication, see [rfc2617](http://tools.ietf.org/html/rfc2617).
+
+The service for this example is created as explained in the [Notifications API wiki pages](http://projects.forum.nokia.com/notificationsapi/wiki/registerservice). After creating the service you will get the following data:
+
+```c#
 // Your service ID
 public static string ServiceId = "dn.notification.demo.com";
 
@@ -20,12 +22,13 @@ public static string AppId = "com.demo.notification.dn";
 
 // Your service secret to production environment
 public static string ServiceSecret = "J3/XyJKjWPnhtqX7deYzLWErUHHRcTN9vADLHWfY93g=";
-}}}
-'''!ServiceId''' is the username and '''!ServiceSecret''' is the password for your service named '''!AppId'''.
+```
 
-The authentication request to the service sends the WWW-Authenticate header as the response. Read the needed data from the response (realm, nonce, qop) and build the authorisation header for the response to the service. The application is authenticated to the service after a succesful authorisation response.
+`ServiceId` is the username and `ServiceSecret` is the password for your service named `AppId`.
 
-{{{
+The authentication request to the service sends the WWW Authenticate header as the response. Read the needed data from the response (realm, nonce, qop) and build the authorisation header for the response to the service. The application is authenticated to the service after a succesful authorisation response.
+
+```cpp
 private string GetDigestHeader(string dir)
 {
     // Nonce count
@@ -51,22 +54,25 @@ private string GetDigestHeader(string dir)
 
     return ret;
 }
-}}}
+```
 
 With Silverlight, you can specify whether the browser or the client provides HTTP handling for your Silverlight applications. By default, HTTP handling is performed by the browser and you must opt-in to the client as defined:
-{{{
+
+```c#
 // Allows, for example, defining an authorisation header for the response
 WebRequest.RegisterPrefix("http://", WebRequestCreator.ClientHttp);
 WebRequest.RegisterPrefix("https://", WebRequestCreator.ClientHttp);
-}}}
-For more information, see [http://msdn.microsoft.com/en-us/library/system.net.browser.webrequestcreator.clienthttp%28v=vs.95%29.aspx WebRequestCreator.ClientHttp]
+```
 
-== Searching for movements in the camera ==
+For more information, see [WebRequestCreator.ClientHttp](http://msdn.microsoft.com/en-us/library/system.net.browser.webrequestcreator.clienthttp%28v=vs.95%29.aspx).
+
+## Searching for movements in the camera ##
 
 The camera reads RGB colour values from the current and previous frames in a separate thread.  If the frames differ enough, the application decides that there is movement. The frame sample rate frequency is 300 ms.
 
 Start a background thread for reading and processing data from the camera:
-{{{
+
+```c#
 private void CameraInitialized(object sender, CameraOperationCompletedEventArgs e)
 {
     if (_camera != null)
@@ -78,10 +84,11 @@ private void CameraInitialized(object sender, CameraOperationCompletedEventArgs 
         _thread.Start();
     }
 }
-}}}
+```
 
 Reading frames from the camera:
-{{{
+
+```c#
 private void ReadFramesBackgroundWorker()
 {
     // Create buffer for data
@@ -109,12 +116,14 @@ private void ReadFramesBackgroundWorker()
         Thread.Sleep(new TimeSpan(0, 0, 0, 0, 300));
     }
 }
-}}}
+```
 
 Code for reading RGBA colour values from the frame data:
-{{{
+
+```c#
 int redFromCurrentFrame = 0;
 int redFromPrevFrame = 0;
+
 for (int i = 0; i < currentFrame.Length; i++)
     {
     // Red colour value from frame
@@ -126,18 +135,19 @@ for (int i = 0; i < currentFrame.Length; i++)
     //int blue = ((currentFrame[i] >> 16) & 0x000000ff);
     //int aalpha = ((currentFrame[i] >> 24) & 0x000000ff);
 }
+
 // Amount of difference between frames 
 int framesDiff = Math.Abs(redFromCurrentFrame - redFromPrevFrame);
-}}}
+```
 
-== Mockups ==
+## Mockups ##
 
-[[Image(wiki:wp:s_mock1.png, 600px)]]
+![Mockup](https://raw.github.com/nokia-developer/surveillance-camera/master/doc/mockups/s_mock1.png)
 
-The Silverlight application sends alert notifications to the selected Nokia account user. This user must have his or her Nokia account ID enabled before he or she can receive notifications with the Qt application. The user’s ID is filled in automatically the next time if the check box has been ticked. The application shows camera viewfinder pictures and the amount of movements in an activity bar.
+The Silverlight application sends alert notifications to the selected Nokia account user. This user must have his or her Nokia account ID enabled before he or she can receive notifications with the Qt application. The user's ID is filled in automatically the next time if the check box has been ticked. The application shows camera viewfinder pictures and the amount of movements in an activity bar.
 
-[[Image(wiki:wp:camera_movements.png, 700px)]]
+![Camera movements](https://raw.github.com/nokia-developer/surveillance-camera/master/doc/mockups/camera_movements.png)
 
 The surveillance camera starts searching for movements three seconds after the user has pressed the start button. If the amount of activity in the viewfinder is low, the bar is orange and the alarm notification is not sent. When the amount of activity reaches the threshold, the bar turns red and an alarm notification is sent.
 
-[[Image(wiki:wp:main.png, 600px)]]
+![Main mockup](https://raw.github.com/nokia-developer/surveillance-camera/master/doc/mockups/main.png)
