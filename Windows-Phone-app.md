@@ -1,6 +1,6 @@
 ## Silverlight UI ##
 
-The actual camera application is implemented with Silverlight for Windows Phone and it communicates with the [Notifications Service API](http://projects.developer.nokia.com/notificationsapi/wiki/serviceapi). The client application that receives the notifications runs on Qt for Symbian. The project has three xaml pages: main page, info page, and alarm history page. The project has some UI `UserControls`:
+The actual camera application is implemented with Silverlight for Windows Phone and it communicates with the Notifications Service API. The client application that receives the notifications runs on Qt for Symbian. The project has three xaml pages: main page, info page, and alarm history page. The project has some UI `UserControls`:
 
 * `CameraViewfinder` for showing the camera viewfinder and searching for differences in camera frames.
 * `InformationNote` for showing animated notes to the user.
@@ -9,9 +9,9 @@ The actual camera application is implemented with Silverlight for Windows Phone 
 
 ## Notifications Service API ##
 
-Communication with the [Notifications Service API](http://projects.developer.nokia.com/notificationsapi/wiki/serviceapi) is implemented in `NotifServerApi.cs`. The service requires that the client that registers to the Notifications REST API is an HTTPS-capable HTTP client supporting digest authentication. For more information about digest authentication, see [rfc2617](http://tools.ietf.org/html/rfc2617).
+Communication with the Notifications Service API is implemented in `NotifServerApi.cs`. The service requires that the client that registers to the Notifications REST API is an HTTPS-capable HTTP client supporting digest authentication. For more information about digest authentication, see [rfc2617](http://tools.ietf.org/html/rfc2617).
 
-The service for this example is created as explained in the [Notifications API wiki pages](http://projects.forum.nokia.com/notificationsapi/wiki/registerservice). After creating the service you will get the following data:
+After creating the service you will get the following data:
 
 ```c#
 // Your service ID
@@ -142,12 +142,12 @@ int framesDiff = Math.Abs(redFromCurrentFrame - redFromPrevFrame);
 
 ## Mockups ##
 
-![Mockup](https://raw.github.com/nokia-developer/surveillance-camera/master/doc/mockups/s_mock1.png)
+![Mockup](https://raw.github.com/Microsoft/surveillance-camera/master/doc/mockups/s_mock1.png)
 
 The Silverlight application sends alert notifications to the selected Nokia account user. This user must have his or her Nokia account ID enabled before he or she can receive notifications with the Qt application. The user's ID is filled in automatically the next time if the check box has been ticked. The application shows camera viewfinder pictures and the amount of movements in an activity bar.
 
-![Camera movements](https://raw.github.com/nokia-developer/surveillance-camera/master/doc/mockups/camera_movements.png)
+![Camera movements](https://raw.github.com/Microsoft/surveillance-camera/master/doc/mockups/camera_movements.png)
 
 The surveillance camera starts searching for movements three seconds after the user has pressed the start button. If the amount of activity in the viewfinder is low, the bar is orange and the alarm notification is not sent. When the amount of activity reaches the threshold, the bar turns red and an alarm notification is sent.
 
-![Main mockup](https://raw.github.com/nokia-developer/surveillance-camera/master/doc/mockups/main.png)
+![Main mockup](https://raw.github.com/Microsoft/surveillance-camera/master/doc/mockups/main.png)
