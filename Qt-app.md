@@ -1,6 +1,6 @@
 ## Qt Quick Components UI ##
 
-The Surveillance Camera client application that receives alarm notifications from the Windows Phone application is implemented using [Qt Quick Components](http://doc.qt.nokia.com/qtquick-components-symbian-1.1/index.html) and the [Notifications Client API](http://projects.developer.nokia.com/notificationsapi/wiki/clientapi). The alarm history list and the application state are stored in device memory for later use.
+The Surveillance Camera client application that receives alarm notifications from the Windows Phone application is implemented using [Qt Quick Components](http://doc.qt.nokia.com/qtquick-components-symbian-1.1/index.html) and the Notifications Client API. The alarm history list and the application state are stored in device memory for later use.
 
 ## Notifications Client API ##
 
@@ -115,6 +115,6 @@ Appending data to the stream:
 
 ## User interface ##
 
-![Main view](https://raw.github.com/nokia-developer/surveillance-camera/master/doc/screenshots/qtMain.png)
+![Main view](https://raw.github.com/Microsoft/surveillance-camera/master/doc/screenshots/qtMain.png)
 
 The alarm history is shown as a list on the main page. The list can be reset from the menu. The user can switch the Notification Client API on and off from the Alarm On and Alarm Off buttons; the default value is Off. If the alarm is enabled, the Notification Framework listens for notifications to `com.demo.notification.dn`, the application is started, and the alarm sound is played in case of an alarm.
